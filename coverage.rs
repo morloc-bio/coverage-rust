@@ -68,12 +68,12 @@ fn cov_keys(refs: &BioRefModels, lens: &[(i64, i64)], xs: &[BioFragHits]) -> Vec
     out
 }
 
-pub fn cov_keys_pairs(_anchor: i64, refs: &BioRefModels, reads: &Vec<(BioFastqEntry, BioFastqEntry)>, hits: &Vec<BioFragHits>) -> Vec<u64> {
+pub fn cov_keys_pairs(_anchor: i64, refs: &BioRefModels, reads: &Vec<(BioSeqRead, BioSeqRead)>, hits: &Vec<BioFragHits>) -> Vec<u64> {
     let lens: Vec<(i64, i64)> = reads.iter().map(|(a, b)| (a.bases.bases.len() as i64, b.bases.bases.len() as i64)).collect();
     cov_keys(refs, &lens, hits)
 }
 
-pub fn cov_keys_reads(_anchor: i64, refs: &BioRefModels, reads: &Vec<BioFastqEntry>, hits: &Vec<BioFragHits>) -> Vec<u64> {
+pub fn cov_keys_reads(_anchor: i64, refs: &BioRefModels, reads: &Vec<BioSeqRead>, hits: &Vec<BioFragHits>) -> Vec<u64> {
     let lens: Vec<(i64, i64)> = reads.iter().map(|a| (a.bases.bases.len() as i64, 0)).collect();
     cov_keys(refs, &lens, hits)
 }

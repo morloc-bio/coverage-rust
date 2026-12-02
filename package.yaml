@@ -1,4 +1,5 @@
 name: coverage-rust
+library: bio
 version: 0.1.0
 homepage: null
 synopsis: "Rust implementation of sequence coverage"

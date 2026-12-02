@@ -1,5 +1,6 @@
 --' The coverage test suite against coverage-rust
 module test-coverage-rust (test)
 
-import coverage.test (test)
-import coverage-rust
+import bio/coverage.test (test)
+import bio/coverage-rust
+import bio/convert-rust
